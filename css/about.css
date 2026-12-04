@@ -1,0 +1,320 @@
+/* ==========================================================================
+   The VSK Stays — About page
+   Doorway hero · manifesto with picture-words · chapter scrollytelling ·
+   stacking value cards · seasons dial · turning postcard
+   ========================================================================== */
+
+/* ==========================================================================
+   HERO — an arched doorway that opens onto the valley
+   ========================================================================== */
+.ab-hero { position: relative; background: var(--forest-900); color: var(--mist); }
+.ab-hero__stage {
+  position: relative; overflow: hidden; isolation: isolate;
+  height: 100vh; height: 100svh; min-height: 560px;
+  display: grid; place-items: center;
+}
+.ab-hero.is-scene { height: 220vh; height: 220svh; }
+.ab-hero.is-scene .ab-hero__stage { position: sticky; top: 0; }
+.ab-hero__glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(46% 40% at 50% 56%, rgba(233, 207, 122, .13), transparent 72%), radial-gradient(90% 70% at 50% 100%, var(--forest-700), transparent 70%); }
+.ab-hero__clouds { z-index: 0; opacity: .5; }
+
+/* The photograph is full-bleed; JS narrows it to an arch with clip-path */
+.ab-hero__view {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden;
+  clip-path: inset(var(--ct, 0px) var(--cx, 0px) var(--cb, 0px) var(--cx, 0px) round var(--cr, 0px) var(--cr, 0px) var(--crb, 0px) var(--crb, 0px));
+}
+.ab-hero__img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1)); }
+.ab-hero__view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 19, 15, .5), rgba(12, 19, 15, .14) 40%, rgba(12, 19, 15, .62)); opacity: var(--shade, 1); }
+.ab-hero__fog { bottom: -4%; height: 40%; z-index: 1; opacity: .55; animation-duration: 90s; }
+.js .ab-hero__view { opacity: 0; transition: opacity 1.4s var(--ease); }
+.is-loaded .ab-hero__view { opacity: 1; }
+
+/* "Our" and "story" sit either side of the doorway */
+.ab-hero__title {
+  position: absolute; z-index: 2; inset: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center; gap: var(--gapw, .28em);
+  font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 1rem + 9vw, 10.5rem); line-height: .9; letter-spacing: -.02em;
+  pointer-events: none; text-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+.ab-hero__word { display: block; overflow: hidden; padding: .06em .04em .14em; }
+.ab-hero__word > span { display: block; }
+.ab-hero__word em { font-style: italic; background: var(--gold-grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: goldShift 8s ease-in-out infinite alternate; }
+@keyframes goldShift { to { background-position: 100% 0; } }
+.js .ab-hero__word > span { transform: translateY(105%); }
+.is-loaded .ab-hero__word > span { transform: none; transition: transform 1.5s var(--ease) .25s; }
+.is-loaded .ab-hero__word + .ab-hero__word > span { transition-delay: .4s; }
+
+.ab-hero__sub {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 15%; text-align: center;
+  font-size: .74rem; font-weight: 500; letter-spacing: .36em; text-transform: uppercase; color: var(--beige);
+}
+.js .ab-hero__sub { opacity: 0; }
+.is-loaded .ab-hero__sub { opacity: var(--subo, 1); transition: opacity 1.2s var(--ease) .8s; }
+
+.ab-hero__caption {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 18%;
+  width: min(820px, 100% - 2 * var(--gutter)); margin-inline: auto; text-align: center;
+  opacity: 0; transform: translateY(30px);
+}
+.ab-hero__caption .eyebrow { margin-bottom: 18px; }
+.ab-hero__quote { font-family: var(--serif); font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem); line-height: 1.2; font-style: italic; color: #fff; text-shadow: 0 4px 30px rgba(0, 0, 0, .4); }
+.ab-hero:not(.is-scene) .ab-hero__caption { display: none; }
+
+.ab-hero__cue {
+  position: absolute; z-index: 3; left: 50%; bottom: 4%; translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  font-size: .6rem; letter-spacing: .34em; text-transform: uppercase; color: rgba(255, 255, 255, .72);
+  opacity: var(--subo, 1);
+}
+.ab-hero__cue i { position: relative; width: 1px; height: 46px; overflow: hidden; background: rgba(255, 255, 255, .22); }
+.ab-hero__cue i::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 40%; background: var(--gold-soft); animation: cue 2.2s var(--ease-io) infinite; }
+@keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(260%); } }
+
+/* ==========================================================================
+   MANIFESTO — a sentence with little windows in it
+   ========================================================================== */
+.ab-manifesto { position: relative; background: var(--mist); padding-block: clamp(64px, 8vw, 120px) clamp(48px, 6vw, 90px); }
+.ab-manifesto__text {
+  max-width: 36ch; font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.9rem, 1rem + 2.9vw, 4.2rem); line-height: 1.14; letter-spacing: -.012em; color: var(--forest-900);
+}
+.pic {
+  display: inline-block; width: 1.9em; height: .78em; margin: 0 .1em; vertical-align: -.04em;
+  border-radius: 999px; background: var(--img) center / cover, var(--sage-200);
+  box-shadow: 0 10px 24px -14px rgba(16, 24, 20, .6);
+  transition: width .8s var(--ease), transform 1s var(--ease);
+}
+.pic:hover { width: 3.2em; }
+.js [data-split] .pic { transform: scale(0) rotate(-8deg); }
+.js [data-split].is-in .pic { transform: none; transition-delay: .5s; }
+.ab-manifesto__foot {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 28px 56px;
+  margin-top: clamp(32px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: .98rem;
+}
+.ab-manifesto__sign { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--forest-600); }
+.ab-manifesto__sign .ico { color: var(--gold); }
+
+/* ==========================================================================
+   STORY — sticky frame + chapters
+   ========================================================================== */
+.ab-story { position: relative; background: var(--beige-50); padding-block: clamp(56px, 7vw, 104px); }
+.ab-story__head { margin-bottom: clamp(24px, 3vw, 44px); }
+.ab-story__head .display { max-width: 16ch; }
+.ab-story__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px); }
+.ab-story__media { position: sticky; top: 96px; align-self: start; display: flex; gap: 22px; height: min(calc(100vh - 140px), 660px); }
+.ab-story__frame { position: relative; flex: 1; overflow: hidden; border-radius: 140px 26px 26px 26px; background: var(--forest-800); box-shadow: 0 40px 80px -50px rgba(16, 24, 20, .7); }
+.ab-story__frame img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  clip-path: inset(100% 0 0 0); transform: scale(1.12);
+  transition: clip-path 1.2s var(--ease-io), transform 1.8s var(--ease);
+}
+.ab-story__frame img.is-on { clip-path: inset(0); transform: none; z-index: 1; }
+.ab-story__frame img.is-past { clip-path: inset(0 0 100% 0); }
+.ab-story__frame::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 55%, rgba(12, 19, 15, .6)); pointer-events: none; }
+.ab-story__num {
+  position: absolute; z-index: 3; right: 26px; top: 14px; overflow: hidden; height: 1.05em;
+  font-family: var(--serif); font-size: clamp(4rem, 3rem + 3vw, 7rem); line-height: 1.05; color: transparent; -webkit-text-stroke: 1.2px var(--gold-soft);
+}
+.ab-story__num span { display: block; transition: transform .7s var(--ease); }
+.ab-story__num.is-rolling span { transform: translateY(-110%); transition: none; }
+.ab-story__label { position: absolute; z-index: 3; left: 28px; bottom: 24px; font-size: .7rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--beige); }
+.ab-story__rail { position: relative; width: 2px; border-radius: 2px; background: rgba(47, 74, 58, .14); }
+.ab-story__rail i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: inherit; background: var(--gold-grad); transform: scaleY(var(--fill, 0)); transform-origin: top; }
+
+.ab-story__chapters { display: grid; }
+.ab-ch { display: flex; flex-direction: column; justify-content: center; min-height: min(58vh, 520px); padding-block: 24px; opacity: .3; transition: opacity .8s var(--ease); }
+.ab-ch.is-on { opacity: 1; }
+.ab-ch__img { display: none; }
+.ab-ch__kicker { margin-bottom: 14px; font-size: .7rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--sand); }
+.ab-ch h3 { margin-bottom: 16px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 1.3rem + 1.8vw, 3rem); line-height: 1.08; color: var(--forest-900); }
+.ab-ch > p:not(.ab-ch__kicker) { max-width: 46ch; color: var(--muted); }
+.ab-ch__notes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.ab-ch__notes li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .7); font-size: .8rem; color: var(--forest-700); }
+.ab-ch__notes .ico { width: 16px; height: 16px; color: var(--gold); }
+
+/* ==========================================================================
+   VALUES — stacking cards
+   ========================================================================== */
+.ab-values { background: var(--mist); padding-block: clamp(56px, 7vw, 104px) clamp(36px, 4vw, 60px); }
+.ab-values__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.ab-values__intro { position: sticky; top: 110px; }
+.ab-values__intro .display { max-width: 11ch; margin-bottom: 20px; }
+.ab-values__lede { max-width: 40ch; color: var(--muted); }
+.ab-values__intro .link-circle { margin-top: 28px; }
+.vcard {
+  position: sticky; top: calc(108px + var(--n) * 20px);
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 0;
+  height: clamp(300px, 44vh, 390px); margin-bottom: 26px; overflow: hidden;
+  border-radius: 28px; box-shadow: 0 -10px 40px -24px rgba(16, 24, 20, .35);
+  transform: scale(var(--s, 1)); transform-origin: 50% 0; filter: brightness(var(--b, 1));
+  will-change: transform;
+}
+.vcard:last-child { margin-bottom: 0; }
+.vcard__body { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(26px, 3vw, 42px); }
+.vcard__num { margin-bottom: auto; font-family: var(--serif); font-size: 1.1rem; letter-spacing: .1em; opacity: .7; }
+.vcard h3 { margin-bottom: 12px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 1.3rem + 1.4vw, 2.7rem); line-height: 1.05; }
+.vcard p { max-width: 34ch; font-size: .96rem; line-height: 1.65; opacity: .86; }
+.vcard__img { position: relative; margin: 10px 10px 10px 0; overflow: hidden; border-radius: 20px; }
+.vcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.vcard:hover .vcard__img img { transform: scale(1.06); }
+.vcard--forest { background: var(--forest-800); color: var(--mist); }
+.vcard--forest .vcard__num, .vcard--ink .vcard__num { color: var(--gold-soft); }
+.vcard--beige { background: var(--beige); color: var(--forest-900); }
+.vcard--sage { background: #cdd9cc; color: var(--forest-900); }
+.vcard--ink { background: #222724; color: var(--mist); }
+
+/* ==========================================================================
+   SEASONS — a dial you turn through the year
+   ========================================================================== */
+@property --rot { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.ab-seasons { position: relative; isolation: isolate; overflow: hidden; color: var(--mist); background: var(--forest-900); }
+.ab-seasons__bg { position: absolute; inset: 0; z-index: -2; }
+.ab-seasons__bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.1); transition: opacity 1.4s var(--ease), transform 6s var(--ease); }
+.ab-seasons__bg img.is-on { opacity: 1; transform: scale(1); }
+.ab-seasons::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12, 19, 15, .5) 0%, rgba(12, 19, 15, .62) 45%, rgba(12, 19, 15, .86) 100%); }
+.ab-seasons__inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 90px);
+  min-height: min(100vh, 780px); padding-block: clamp(64px, 7vw, 100px);
+}
+
+.dial { --size: clamp(280px, 34vw, 470px); --R: calc(var(--size) * .42); position: relative; width: var(--size); aspect-ratio: 1; margin-inline: auto; touch-action: none; cursor: grab; user-select: none; }
+.dial.is-dragging { cursor: grabbing; }
+.dial__ticks { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(244, 242, 236, .3); stroke-width: .5; }
+.dial__ticks circle:first-child { stroke-dasharray: 1 4.03; stroke-width: 3; stroke: rgba(244, 242, 236, .35); }
+.dial__ring { position: absolute; inset: 0; transform: rotate(var(--rot)); transition: --rot 1.3s var(--ease); }
+.dial.is-dragging .dial__ring { transition: none; }
+.dial__mark {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform: rotate(var(--a)) translateX(var(--R));
+}
+.dial__mark > span {
+  position: absolute; left: 0; top: 0; translate: -50% -50%;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: 120px;
+  font-size: .64rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: rgba(244, 242, 236, .72);
+  transform: rotate(calc(-1 * (var(--a) + var(--rot))));
+  transition: color .5s;
+}
+.dial__mark .ico { width: 46px; height: 46px; padding: 12px; border-radius: 50%; border: 1px solid rgba(244, 242, 236, .3); background: rgba(16, 23, 19, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--mist); transition: background-color .5s, border-color .5s, color .5s, transform .6s var(--ease); }
+.dial__mark:hover > span { color: #fff; }
+.dial__mark:hover .ico { transform: scale(1.08); }
+.dial__mark[aria-selected="true"] > span { color: var(--gold-soft); }
+.dial__mark[aria-selected="true"] .ico { background: var(--gold); border-color: var(--gold); color: var(--forest-950); transform: scale(1.18); }
+.dial__core {
+  position: absolute; inset: 27%; display: grid; place-content: center; text-align: center; gap: 4px;
+  border-radius: 50%; background: radial-gradient(circle at 50% 35%, rgba(244, 242, 236, .16), rgba(16, 23, 19, .5));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(244, 242, 236, .18);
+}
+.dial__core span { font-family: var(--serif); font-size: clamp(1.4rem, 1rem + 1.2vw, 2.1rem); }
+.dial__core small { font-size: .56rem; letter-spacing: .3em; text-transform: uppercase; color: var(--sage-300); }
+.dial__pointer { position: absolute; right: -14px; top: 50%; width: 24px; height: 2px; background: var(--gold-soft); translate: 0 -50%; }
+.dial__pointer::after { content: ""; position: absolute; right: -2px; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-soft); translate: 0 -50%; box-shadow: 0 0 0 6px rgba(233, 207, 122, .2); }
+
+.ab-seasons__title { max-width: 12ch; margin-bottom: 26px; }
+.ab-seasons__panels { display: grid; }
+.season { grid-area: 1 / 1; }
+.season[hidden] { display: block; visibility: hidden; opacity: 0; }
+.season { transition: opacity .8s var(--ease), translate .9s var(--ease), visibility 0s; }
+.season[hidden] { translate: 0 18px; transition: opacity .4s, translate .4s, visibility 0s linear .4s; }
+.season__name { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.6rem); line-height: 1; color: var(--gold-soft); }
+.season__months { margin: 8px 0 16px; font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--sage-200); }
+.season > p:not(.season__months) { max-width: 44ch; color: rgba(244, 242, 236, .86); }
+.season__best { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.season__best li { padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(244, 242, 236, .28); font-size: .78rem; color: var(--mist); }
+
+/* ==========================================================================
+   CLOSING — the postcard
+   ========================================================================== */
+.ab-close { background: var(--beige-50); padding-top: clamp(64px, 7vw, 110px); overflow: hidden; }
+.ab-close__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 100px); }
+.ab-close__text .display { max-width: 11ch; margin-bottom: 22px; }
+.ab-close__lede { max-width: 42ch; color: var(--muted); }
+.ab-close__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; margin-top: 34px; }
+.ab-close__actions .link-circle { margin-top: 0; }
+
+.postcard { perspective: 1600px; }
+.postcard__card {
+  position: relative; display: block; width: 100%; aspect-ratio: 1.42; text-align: left;
+  transform-style: preserve-3d; transform: rotateY(var(--flip, 0deg)) rotateZ(-3deg);
+  transition: transform 1.2s var(--ease); cursor: pointer;
+}
+.postcard__card[aria-pressed="true"] { --flip: 180deg; }
+@media (hover: hover) { .postcard:hover .postcard__card { --flip: 180deg; } }
+.postcard__face {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 10px;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 50px 80px -40px rgba(16, 24, 20, .55), 0 0 0 10px #fff;
+}
+.postcard__face--front img { width: 100%; height: 100%; object-fit: cover; }
+.postcard__face--front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 19, 15, 0) 45%, rgba(12, 19, 15, .6)); }
+.postcard__greet { position: absolute; z-index: 1; left: 26px; bottom: 22px; font-family: var(--serif); font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem); line-height: 1; color: #fff; }
+.postcard__greet em { color: var(--gold-soft); }
+.postcard__hint { position: absolute; z-index: 1; right: 18px; top: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(251, 250, 246, .9); font-size: .6rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--forest-800); }
+.postcard__hint .ico { width: 14px; height: 14px; transform: rotate(180deg); }
+.postcard__face--back {
+  transform: rotateY(180deg);
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; padding: clamp(22px, 3vw, 36px);
+  background: #fbf8f1 repeating-linear-gradient(0deg, transparent 0 31px, rgba(176, 148, 106, .16) 31px 32px);
+  color: var(--forest-800);
+}
+.postcard__note { align-self: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, .8rem + .9vw, 1.45rem); line-height: 1.45; padding-right: 18px; border-right: 1px solid rgba(176, 148, 106, .4); }
+.postcard__addr { align-self: end; display: grid; gap: 10px; padding-bottom: 8px; font-family: var(--serif); font-size: 1.05rem; }
+.postcard__addr span { border-bottom: 1px solid rgba(38, 42, 39, .25); }
+.postcard__stamp { position: absolute; right: 22px; top: 22px; display: grid; place-items: center; width: 64px; height: 76px; border: 2px dashed var(--sand); border-radius: 4px; background: var(--forest-800); color: var(--gold-soft); outline: 4px solid #fbf8f1; }
+.postcard__stamp .ico { width: 30px; height: 30px; }
+.postcard__mark { position: absolute; right: 70px; top: 64px; padding: 10px 14px; border: 1.5px solid rgba(176, 148, 106, .75); border-radius: 50%; font-size: .56rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--sand); transform: rotate(-14deg); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ab-manifesto__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ab-manifesto__sign { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .ab-story__grid { grid-template-columns: minmax(0, 1fr); }
+  .ab-story__media { display: none; }
+  .ab-ch { min-height: 0; opacity: 1; padding-block: 0 40px; }
+  .ab-ch:last-child { padding-bottom: 0; }
+  .ab-ch__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 22px; border-radius: 80px 22px 22px 22px; }
+
+  .ab-values__grid { grid-template-columns: minmax(0, 1fr); }
+  .ab-values__intro { position: static; }
+  .vcard { top: calc(84px + var(--n) * 14px); }
+
+  .ab-seasons__inner { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
+  .ab-seasons__title { margin-inline: auto; }
+  .season > p:not(.season__months) { margin-inline: auto; }
+  .season__best { justify-content: center; }
+  .ab-seasons__text { order: -1; }
+  .ab-seasons::before { background: linear-gradient(180deg, rgba(12, 19, 15, .8), rgba(12, 19, 15, .55) 60%, rgba(12, 19, 15, .75)); }
+
+  .ab-close__grid { grid-template-columns: minmax(0, 1fr); }
+  .postcard { width: min(100%, 520px); justify-self: center; }
+}
+
+@media (max-width: 767px) {
+  .ab-hero__title { flex-direction: column; }
+  .ab-hero__sub { bottom: 15%; padding-inline: calc(var(--gutter) + 10px); letter-spacing: .24em; line-height: 1.9; }
+  .ab-hero__cue { bottom: 3%; }
+  .ab-hero__cue span { display: none; }
+  .ab-hero__caption { bottom: 14%; }
+  .ab-manifesto__foot { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .vcard { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: clamp(380px, 62vh, 460px); }
+  .vcard__img { order: -1; margin: 10px 10px 0; }
+  .vcard__body { padding: 22px 24px 26px; }
+  .vcard__num { position: absolute; top: 22px; left: 24px; z-index: 1; padding: 4px 12px; border-radius: 999px; background: rgba(16, 23, 19, .55); color: var(--gold-soft); opacity: 1; font-size: .9rem; }
+  .vcard h3 { font-size: 1.7rem; }
+  .vcard p { font-size: .9rem; }
+  .postcard__face--back { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .postcard__note { padding-right: 0; border-right: 0; font-size: .98rem; }
+  .postcard__addr { display: none; }
+  .postcard__stamp { width: 48px; height: 58px; right: 16px; top: 16px; }
+  .postcard__mark { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-hero__word em, .ab-hero__cue i::after { animation: none !important; }
+  .vcard { position: relative; top: auto; }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "The VSK Stays, Igatpuri",
+  "short_name": "VSK Stays",
+  "description": "A boutique luxury retreat in the Sahyadri mountains of Igatpuri, Maharashtra.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#16201b",
+  "theme_color": "#16201b",
+  "icons": [
+    { "src": "assets/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

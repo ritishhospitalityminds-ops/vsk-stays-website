@@ -1,0 +1,173 @@
+/* ==========================================================================
+   The VSK Stays — Gallery page
+   Drag-anywhere photo canvas · filterable grid that rearranges itself ·
+   lightbox that grows out of the photo you tap · pile of polaroids
+   ========================================================================== */
+
+/* ==========================================================================
+   HERO — an endless canvas of photos
+   ========================================================================== */
+.gl-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: 100vh; height: 100svh; min-height: 620px;
+  background: var(--forest-950); color: var(--mist);
+}
+.gl-hero__backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .28; filter: saturate(.6); }
+.gl-canvas { position: absolute; inset: 0; z-index: -1; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.gl-canvas.is-dragging { cursor: grabbing; }
+.gl-tile {
+  position: absolute; left: 0; top: 0; padding: 0; border: 0; overflow: hidden; border-radius: 18px;
+  background: var(--forest-800); box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .8);
+  opacity: 0; transition: opacity 1s var(--ease) calc(var(--k, 0) * 45ms); will-change: transform; cursor: inherit;
+}
+.gl-tile img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; filter: saturate(.85) brightness(.8); transform: scale(1.25); transition: transform 1.4s var(--ease) calc(var(--k, 0) * 45ms), filter .6s; }
+.gl-canvas.is-ready .gl-tile { opacity: 1; }
+.gl-canvas.is-ready .gl-tile img { transform: scale(1); }
+.gl-canvas.is-ready .gl-tile:hover img { transform: scale(1.06); filter: none; transition: transform .9s var(--ease), filter .5s; }
+.gl-hero__veil { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(46% 42% at 50% 52%, rgba(16, 23, 19, .86), rgba(16, 23, 19, .55) 55%, rgba(16, 23, 19, 0) 100%), linear-gradient(180deg, rgba(16, 23, 19, .75), transparent 22%, transparent 78%, rgba(16, 23, 19, .85)); }
+.gl-hero__title { position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: min(92%, 900px); display: grid; justify-items: center; text-align: center; pointer-events: none; }
+.gl-hero__title > * { pointer-events: auto; }
+.gl-hero__title .eyebrow { pointer-events: none; }
+.gl-hero__title h1 { margin: 16px 0 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 1.4rem + 5.6vw, 7.4rem); line-height: .98; letter-spacing: -.02em; text-shadow: 0 10px 40px rgba(0, 0, 0, .4); pointer-events: none; }
+.gl-hero__title h1 em { font-style: italic; color: var(--gold-soft); }
+.gl-hero__hint { display: inline-flex; align-items: center; gap: 10px; font-size: .68rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: rgba(244, 242, 236, .75); pointer-events: none; }
+.gl-hero__hint .ico { width: 16px; height: 16px; color: var(--gold-soft); }
+.gl-hero__hint-touch { display: none; }
+@media (hover: none) { .gl-hero__hint-fine { display: none; } .gl-hero__hint-touch { display: inline; } }
+.gl-hero__down {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 10px 10px 10px 24px; border-radius: 999px;
+  border: 1px solid rgba(244, 242, 236, .3); background: rgba(16, 23, 19, .4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-size: .7rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; transition: background-color .4s, color .4s, border-color .4s;
+}
+.gl-hero__down svg { width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--gold-soft); color: var(--forest-950); transform: rotate(90deg); transition: transform .6s var(--ease); }
+.gl-hero__down:hover { background: var(--mist); color: var(--forest-900); border-color: var(--mist); }
+.gl-hero__down:hover svg { transform: rotate(90deg) translateX(3px); }
+.js:not(.is-loaded) .gl-hero__title { opacity: 0; }
+.is-loaded .gl-hero__title { animation: glRise 1.4s var(--ease) .2s backwards; }
+@keyframes glRise { from { opacity: 0; transform: translateY(40px); } }
+
+/* ==========================================================================
+   BROWSE — filter bar and grid
+   ========================================================================== */
+.gl-browse { background: var(--mist); padding: clamp(56px, 7vw, 100px) 0 clamp(56px, 7vw, 100px); }
+.gl-browse__head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 40px; }
+.gl-browse__head .display { margin-top: 16px; max-width: 13ch; }
+.gl-browse__count { font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.gl-browse__count b { display: block; font-family: var(--serif); font-size: clamp(3rem, 2rem + 3vw, 5rem); font-weight: 400; line-height: .9; letter-spacing: 0; text-align: right; color: var(--forest-800); }
+
+.gl-filter { position: sticky; top: 0; z-index: 30; margin: 22px 0 26px; padding: 12px 0; transition: top .5s var(--ease), background-color .4s, box-shadow .4s; }
+.gl-filter.is-stuck { background: rgba(244, 242, 236, .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.gl-filter__row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.gl-filter__row::-webkit-scrollbar { display: none; }
+.gl-filter .chip { flex: 0 0 auto; min-height: 44px; }
+.gl-filter .chip small { margin-left: 2px; font-size: .62rem; opacity: .55; }
+
+.gl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 15vw, 250px); grid-auto-flow: dense; gap: 12px; margin-block: 0; padding-block: 0; list-style: none; }
+.g-item { position: relative; min-width: 0; }
+.g-item[hidden] { display: none; }
+.g-item--t { grid-row: span 2; }
+.g-item--w { grid-column: span 2; }
+.g-item--b { grid-column: span 2; grid-row: span 2; }
+.js .g-item:not(.is-in) { opacity: 0; translate: 0 40px; }
+.g-item.is-in { transition: opacity 1s var(--ease) var(--d, 0ms), translate 1.2s var(--ease) var(--d, 0ms); }
+.g-btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; overflow: hidden; border-radius: 18px; background: var(--sage-200); cursor: zoom-in; }
+.g-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.g-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); pointer-events: none; }
+.g-btn:hover img, .g-btn:focus-visible img { transform: scale(1.06); }
+.g-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.g-cap {
+  position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
+  padding: 48px 18px 16px; background: linear-gradient(180deg, transparent, rgba(12, 19, 15, .78)); color: #fff; text-align: left;
+  opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .6s var(--ease);
+}
+.g-cap b { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; line-height: 1.15; }
+.g-cap small { flex: 0 0 auto; font-size: .58rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-soft); }
+.g-btn:hover .g-cap, .g-btn:focus-visible .g-cap { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   LIGHTBOX
+   ========================================================================== */
+html.lb-open { overflow: hidden; }
+.lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--mist); overflow: hidden; }
+.lb::backdrop { background: rgba(10, 15, 12, 0); transition: background-color .5s; }
+.lb.is-open::backdrop { background: rgba(10, 15, 12, .94); }
+.lb__stage { position: absolute; inset: 76px clamp(16px, 7vw, 120px) 118px; display: grid; place-items: center; touch-action: pan-y; }
+.lb__img { display: block; max-width: none; object-fit: cover; border-radius: 14px; background: var(--forest-800); box-shadow: 0 60px 120px -50px rgba(0, 0, 0, .9); user-select: none; -webkit-user-select: none; }
+.lb__bar, .lb__close { opacity: 0; transition: opacity .5s var(--ease); }
+.lb.is-open .lb__bar, .lb.is-open .lb__close { opacity: 1; transition-delay: .15s; }
+.lb__bar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 22px var(--gutter) 30px; }
+.lb__count { font-size: .72rem; letter-spacing: .24em; color: rgba(244, 242, 236, .6); font-variant-numeric: tabular-nums; }
+.lb__count b { font-weight: 500; color: var(--gold-soft); }
+.lb__cap { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.lb__cap b { font-family: var(--serif); font-size: clamp(1.3rem, 1rem + .8vw, 1.8rem); font-weight: 500; line-height: 1.1; }
+.lb__cap small { font-size: .6rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-soft); }
+.lb__nav { justify-self: end; display: flex; gap: 10px; }
+.lb__btn, .lb__close { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(244, 242, 236, .26); color: var(--mist); transition: background-color .4s, color .4s, border-color .4s, transform .5s var(--ease); }
+.lb__btn svg, .lb__close svg { width: 20px; height: 20px; }
+.lb__btn--prev svg { transform: rotate(180deg); }
+.lb__btn:hover, .lb__close:hover { background: var(--mist); border-color: var(--mist); color: var(--forest-900); }
+.lb__btn:active { transform: scale(.94); }
+.lb__close { position: absolute; top: 18px; right: var(--gutter); }
+.lb__close:hover { transform: rotate(90deg); }
+
+/* ==========================================================================
+   CTA — a pile of polaroids that fans out
+   ========================================================================== */
+.gl-cta { background: var(--beige-50); padding-top: clamp(60px, 7vw, 110px); }
+.gl-cta__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 5vw, 90px); }
+.polaroids { position: relative; height: clamp(360px, 34vw, 480px); }
+.polaroid {
+  --x: 0px; --y: 0px; --r: 0deg; --z: 1;
+  position: absolute; left: 50%; top: 50%; z-index: var(--z); width: clamp(210px, 19vw, 280px); margin: 0;
+  padding: 12px 12px 48px; background: #fffdf8; border-radius: 4px; box-shadow: 0 30px 50px -28px rgba(16, 24, 20, .55), 0 2px 6px rgba(16, 24, 20, .08);
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r)); transition: transform 1s var(--ease); cursor: pointer;
+}
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--forest-700); }
+.polaroid--1 { --r: -6deg; --x: -8px; }
+.polaroid--2 { --r: 4deg; --x: 10px; --y: -6px; }
+.polaroid--3 { --r: -1deg; --y: 4px; --z: 3; }
+.polaroids.is-fanned .polaroid--1 { --x: -46%; --y: -6%; --r: -11deg; }
+.polaroids.is-fanned .polaroid--2 { --x: 44%; --y: -14%; --r: 9deg; }
+.polaroids.is-fanned .polaroid--3 { --x: 2%; --y: 10%; --r: -2deg; }
+.polaroid:hover { transform: translate(-50%, -50%) translate(var(--x), calc(var(--y) - 10px)) rotate(var(--r)) scale(1.03); }
+.gl-cta__copy .display { margin: 16px 0 18px; max-width: 12ch; }
+.gl-cta__lede { max-width: 44ch; color: var(--muted); }
+.gl-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 30px; }
+.gl-cta__ig { display: inline-flex; align-items: center; gap: 10px; padding-bottom: 3px; border-bottom: 1px solid rgba(38, 42, 39, .3); font-size: .9rem; color: var(--forest-800); transition: border-color .3s, color .3s; }
+.gl-cta__ig:hover { border-color: currentColor; color: var(--forest-500); }
+.gl-cta__ig .ico { width: 20px; height: 20px; color: var(--sand); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .gl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 22vw, 240px); }
+}
+
+@media (max-width: 767px) {
+  .gl-hero { height: 80vh; height: 80svh; min-height: 540px; }
+  .gl-hero__title { top: 54%; }
+  .gl-hero__down { margin-top: 22px; }
+  .gl-hero__hint { flex-wrap: wrap; justify-content: center; gap: 6px 8px; font-size: .6rem; letter-spacing: .16em; }
+  .gl-browse__count b { font-size: 2.6rem; text-align: left; }
+  .gl-filter { margin: 18px 0 18px; }
+  .gl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; gap: 8px; }
+  .g-btn { border-radius: 14px; }
+  .g-cap { display: none; }
+  .lb__stage { inset: 72px 12px 150px; }
+  .lb__bar { grid-template-columns: 1fr auto; padding: 16px var(--gutter) 24px; }
+  .lb__cap { grid-column: 1 / -1; grid-row: 1; }
+  .lb__btn, .lb__close { width: 48px; height: 48px; }
+  .gl-cta__grid { grid-template-columns: minmax(0, 1fr); }
+  .polaroids { height: 330px; order: 2; }
+  .polaroid { width: 180px; padding: 9px 9px 38px; }
+  .polaroid figcaption { bottom: 10px; font-size: .98rem; }
+  .polaroids.is-fanned .polaroid--1 { --x: -42%; }
+  .polaroids.is-fanned .polaroid--2 { --x: 40%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-tile, .gl-tile img { transition: none !important; }
+  .js .g-item:not(.is-in) { opacity: 1; translate: none; }
+}
